@@ -1,0 +1,755 @@
+/* ==========================================================================
+   Figma Community Portfolio Theme (#121212 Matte Charcoal + #FD6F00 Blaze Orange)
+   Reference: Personal Website Portfolio (Mahmood Fazile Figma Template)
+   Applied 100% non-destructively onto Bimochan Acharya's original HTML pages
+   ========================================================================== */
+
+:root {
+    --accent: #FD6F00 !important;
+    --accent2: #E46400 !important;
+    --accent3: #FA6E00 !important;
+    --accent-primary: #FD6F00 !important;
+    --accent-secondary: #E46400 !important;
+    --accent-gradient: linear-gradient(90deg, #984300 0%, #FD6F00 46%, #CA5900 100%) !important;
+    --radius: 10px !important;
+}
+
+[data-theme="dark"] {
+    --bg: #121212 !important;
+    --bg-primary: #121212 !important;
+    --bg-secondary: #181818 !important;
+    --surface: #1b1b1b !important;
+    --surface2: rgba(255, 255, 255, 0.04) !important;
+    --border: rgba(255, 255, 255, 0.09) !important;
+    --border-hover: rgba(253, 111, 0, 0.45) !important;
+    --text: #DFDFDF !important;
+    --text-primary: #DFDFDF !important;
+    --text-secondary: #959595 !important;
+    --muted: #959595 !important;
+    --card: #1b1b1b !important;
+    --card-bg: #1b1b1b !important;
+    --nav-bg: rgba(18, 18, 18, 0.92) !important;
+    --input-bg: #1b1b1b !important;
+    --input-focus-bg: rgba(253, 111, 0, 0.05) !important;
+    --select-option-bg: #1b1b1b !important;
+    --badge-live-bg: rgba(253, 111, 0, 0.14) !important;
+    --badge-live-color: #FD6F00 !important;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+    --orb-opacity: 0 !important;
+    --blob-opacity: 0 !important;
+    --mesh1: rgba(253, 111, 0, 0.10) !important;
+    --mesh2: rgba(202, 89, 0, 0.05) !important;
+}
+
+[data-theme="light"] {
+    --bg: #FAF8F5 !important;
+    --bg-primary: #FAF8F5 !important;
+    --bg-secondary: #F2EFEA !important;
+    --surface: #FFFFFF !important;
+    --surface2: rgba(0, 0, 0, 0.04) !important;
+    --border: rgba(0, 0, 0, 0.10) !important;
+    --border-hover: rgba(253, 111, 0, 0.45) !important;
+    --text: #181818 !important;
+    --text-primary: #181818 !important;
+    --text-secondary: #686868 !important;
+    --muted: #686868 !important;
+    --card: #FFFFFF !important;
+    --card-bg: #FFFFFF !important;
+    --nav-bg: rgba(250, 248, 245, 0.94) !important;
+    --input-bg: #F3F1EE !important;
+    --input-focus-bg: rgba(253, 111, 0, 0.05) !important;
+    --select-option-bg: #FFFFFF !important;
+    --badge-live-bg: rgba(253, 111, 0, 0.12) !important;
+    --badge-live-color: #D45B00 !important;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.08) !important;
+    --orb-opacity: 0 !important;
+    --blob-opacity: 0 !important;
+    --mesh1: rgba(253, 111, 0, 0.06) !important;
+    --mesh2: rgba(202, 89, 0, 0.03) !important;
+}
+
+/* ── Matte #121212 Canvas + Warm Left Ambient Glow (Exact Figma Canvas) ── */
+.grid-lines,
+.bg-animation,
+.morph-bg,
+.mesh-bg,
+.mesh {
+    display: none !important;
+}
+
+[data-theme="dark"] body {
+    background-color: #121212 !important;
+    background-image: radial-gradient(ellipse 44% 52% at 22% 40%, rgba(253, 111, 0, 0.12) 0%, rgba(152, 67, 0, 0.045) 45%, transparent 72%) !important;
+    background-attachment: fixed;
+}
+
+[data-theme="light"] body {
+    background-color: #FAF8F5 !important;
+    background-image: radial-gradient(ellipse 44% 52% at 22% 40%, rgba(253, 111, 0, 0.07) 0%, transparent 70%) !important;
+    background-attachment: fixed;
+}
+
+/* ── Top Navigation Bar (Exact Figma Header Look) ── */
+nav,
+.navbar {
+    background: var(--nav-bg) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(18px) !important;
+}
+[data-theme="light"] nav,
+[data-theme="light"] .navbar {
+    border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.logo-badge {
+    background: linear-gradient(90deg, #FA6E00 0%, #E60026 100%) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+}
+
+.logo-text,
+.logo-name,
+.brand-text {
+    background: linear-gradient(90deg, #FA6E00 0%, #E60026 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.nav-links a,
+.navbar-nav .nav-link,
+.mobile-drawer a:not(.mobile-drawer-cta),
+.mobile-nav a {
+    color: var(--muted) !important;
+    background: transparent !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    padding: 0.45rem 1rem !important;
+    border-radius: 8px !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active,
+.mobile-drawer a:not(.mobile-drawer-cta):hover,
+.mobile-drawer a:not(.mobile-drawer-cta).active,
+.mobile-nav a:hover,
+.mobile-nav a.active {
+    color: #FD6F00 !important;
+    background: transparent !important;
+}
+
+.nav-links a.active,
+.mobile-drawer a:not(.mobile-drawer-cta).active,
+.mobile-nav a.active {
+    font-weight: 700 !important;
+}
+
+.nav-cta,
+.mobile-drawer-cta {
+    background: linear-gradient(90deg, #FD6F00 0%, #E46400 100%) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    padding: 0.58rem 1.45rem !important;
+    font-weight: 700 !important;
+    font-size: 0.86rem !important;
+    box-shadow: none !important;
+}
+.nav-cta:hover,
+.mobile-drawer-cta:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 8px 22px rgba(253, 111, 0, 0.28) !important;
+    color: #FFFFFF !important;
+}
+
+.theme-toggle {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+.toggle-knob {
+    background: linear-gradient(135deg, #FD6F00, #E46400) !important;
+}
+
+/* ── Home Hero & Above-the-Fold Figma Layout ── */
+.hero-eyebrow,
+.avail-badge {
+    color: #FD6F00 !important;
+    border: 1px solid rgba(253, 111, 0, 0.26) !important;
+    background: rgba(253, 111, 0, 0.08) !important;
+}
+.hero-eyebrow::before,
+.avail-dot {
+    background: #FD6F00 !important;
+}
+
+/* Flex column order inside .hero-left so Socials sit above Buttons just like Figma */
+.hero-left {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+.hero-left .hero-eyebrow { order: 1; margin-bottom: 1.1rem !important; }
+.hero-left .hero-name    { order: 2; }
+.hero-left .hero-role    { order: 3; }
+.hero-left .hero-desc    { order: 4; margin-bottom: 1.35rem !important; }
+.hero-left .socials      { order: 5; margin-top: 0 !important; margin-bottom: 1.65rem !important; gap: 0.85rem !important; }
+.hero-left .hero-btns    { order: 6; }
+
+/* "Hi, I'm" muted #707070 -> "Bimochan Acharya" warm silver #959595 -> "Full Stack Developer" giant Blaze Orange */
+.hero-name {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: #707070 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.01em !important;
+    margin-bottom: 0.35rem !important;
+}
+.hero-name > br { display: none !important; }
+.hero-name .grad {
+    display: block !important;
+    margin-top: 0.2rem !important;
+    font-size: clamp(1.65rem, 2.5vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    background: none !important;
+    -webkit-text-fill-color: #959595 !important;
+    color: #959595 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.25 !important;
+}
+.hero-name .grad br { display: none !important; }
+[data-theme="light"] .hero-name .grad {
+    -webkit-text-fill-color: #2D2D2D !important;
+    color: #2D2D2D !important;
+}
+
+.hero-role {
+    font-family: 'Plus Jakarta Sans', 'Syne', sans-serif !important;
+    font-size: clamp(2.4rem, 4.6vw, 3.9rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.025em !important;
+    background: linear-gradient(90deg, #984300 0%, #FD6F00 46%, #CA5900 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 1.15rem !important;
+    display: block !important;
+}
+.hero-role::before { display: none !important; }
+
+/* Subpage Hero Headlines ("My Projects", "My Education", "Get In Touch", "Rock Paper Scissors") */
+.hero h1:not(.hero-name) .grad,
+.hero h1 .word-projects {
+    background: linear-gradient(90deg, #984300 0%, #FD6F00 46%, #CA5900 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Circular Outlined Social Icons (Exact Figma 40px Circle Match) */
+.social-link {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    color: #BABABA !important;
+    font-size: 1rem !important;
+}
+[data-theme="light"] .social-link {
+    border-color: rgba(0, 0, 0, 0.22) !important;
+    color: #444444 !important;
+}
+.social-link:hover {
+    color: #FD6F00 !important;
+    border-color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.10) !important;
+    transform: translateY(-2px);
+}
+
+/* 8px Crisp Rectangular Buttons (Exact Figma "Hire Me" + "Download CV" Match) */
+.btn-main,
+.btn-primary-cta,
+.form-submit,
+.error-actions .btn-primary {
+    background: linear-gradient(90deg, #FD6F00 0%, #E46400 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    padding: 0.78rem 1.9rem !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+.btn-main:hover,
+.btn-primary-cta:hover,
+.form-submit:hover,
+.error-actions .btn-primary:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 10px 26px rgba(253, 111, 0, 0.30) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-ghost,
+.view-all,
+.error-actions .btn-outline-primary {
+    background: transparent !important;
+    border: 1.5px solid #959595 !important;
+    color: #959595 !important;
+    border-radius: 8px !important;
+    padding: 0.76rem 1.9rem !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+[data-theme="light"] .btn-ghost,
+[data-theme="light"] .view-all {
+    border-color: #686868 !important;
+    color: #444444 !important;
+}
+.btn-ghost:hover,
+.view-all:hover,
+.error-actions .btn-outline-primary:hover {
+    border-color: #FD6F00 !important;
+    color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.07) !important;
+}
+
+/* ── Hero Portrait: Matte #1b1b1b Dark Circle Backdrop + Sleek Monochrome Studio Portrait ── */
+.photo-wrap {
+    width: 400px !important;
+    height: 400px !important;
+}
+.photo-ring,
+.photo-glow {
+    display: none !important;
+}
+.photo-ring-mask {
+    inset: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: #1b1b1b !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5) !important;
+}
+[data-theme="light"] .photo-ring-mask {
+    background: #EAE5DF !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1) !important;
+}
+.photo-img {
+    inset: 20px !important;
+    width: calc(100% - 40px) !important;
+    height: calc(100% - 40px) !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    filter: grayscale(100%) contrast(1.12) brightness(0.93);
+    transition: filter 0.45s ease, transform 0.45s ease;
+}
+.photo-wrap:hover .photo-img {
+    filter: grayscale(0%) contrast(1.02) brightness(1);
+}
+
+/* Keep Bimochan's 3 floating badges cleanly hugging the portrait circle (never clipped!) */
+.float-card {
+    background: rgba(27, 27, 27, 0.94) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 8px !important;
+    color: #DFDFDF !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+[data-theme="light"] .float-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #181818 !important;
+    border-color: rgba(0, 0, 0, 0.10) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08) !important;
+}
+.float-card i { color: #FD6F00 !important; }
+.fc-1 { top: 8% !important; left: 2% !important; }
+.fc-2 { bottom: 12% !important; left: 4% !important; }
+.fc-3 { top: 16% !important; right: 2% !important; }
+
+/* ── Desktop Above-the-Fold Composition Matching Figma Screenshot 1:1 ── */
+@media (min-width: 1080px) {
+    #home.hero {
+        min-height: auto !important;
+        padding: 132px 1.5rem 28px !important;
+        align-items: start !important;
+    }
+    #home.hero .hero-right {
+        margin-top: 32px !important;
+    }
+    .stats-bar {
+        padding: 0 1.5rem 7.5rem !important;
+    }
+    .stats-bar.reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .stats-bar .stats-inner {
+        max-width: calc(50% - 2rem) !important;
+    }
+}
+
+/* ── Stats Box: Exact #1b1b1b Rounded-8px Card with Bold #FD6F00 Numbers & Vertical Dividers ── */
+.stats-inner,
+.stats-strip-inner,
+.game-wrap .stats-strip {
+    background: var(--surface) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 8px !important;
+    gap: 0 !important;
+}
+[data-theme="light"] .stats-inner,
+[data-theme="light"] .stats-strip-inner {
+    border-color: rgba(0, 0, 0, 0.09) !important;
+}
+.stats-bar .stat-item {
+    text-align: left !important;
+    padding: 1.35rem 1.5rem !important;
+    background: transparent !important;
+}
+.strip-item,
+.game-wrap .stats-strip .stat-item {
+    background: var(--surface) !important;
+    position: relative;
+}
+.stats-bar .stat-item:not(:last-child)::after,
+.strip-item:not(:last-child)::after,
+.game-wrap .stats-strip .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 22% !important;
+    bottom: 22% !important;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.14) !important;
+}
+[data-theme="light"] .stats-bar .stat-item:not(:last-child)::after,
+[data-theme="light"] .strip-item:not(:last-child)::after {
+    background: rgba(0, 0, 0, 0.12) !important;
+}
+.stat-num,
+.strip-num {
+    background: none !important;
+    -webkit-text-fill-color: #FD6F00 !important;
+    color: #FD6F00 !important;
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.3rem !important;
+}
+.stats-bar .stat-label,
+.strip-label {
+    color: var(--text) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 0.86rem !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* ── Unified Matte #1b1b1b Cards, Tags, Icons & Hover Glows Across All Pages ── */
+.contact-card,
+.skill-cat,
+.project-feature,
+.cta-card,
+.project-card,
+.tl-card,
+.learn-card,
+.philosophy-card,
+.info-card,
+.social-panel,
+.response-card,
+.form-card,
+.step-card,
+.scoreboard,
+.arena,
+.choice-btn,
+.ctrl-btn,
+.history-wrap {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+    border-radius: 12px !important;
+}
+
+.contact-card:hover,
+.info-card:hover,
+.phil-item:hover {
+    border-color: var(--border-hover) !important;
+    background: rgba(253, 111, 0, 0.04) !important;
+}
+
+.phil-item {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border-color: var(--border) !important;
+    border-radius: 10px !important;
+}
+[data-theme="light"] .phil-item {
+    background: rgba(0, 0, 0, 0.025) !important;
+}
+
+.cc-icon,
+.info-icon,
+.ic-blue,
+.ic-purple,
+.ic-green,
+.ic-orange,
+.learn-icon,
+.lc-blue,
+.lc-purple,
+.lc-green,
+.lc-orange,
+.lc-red,
+.lc-teal {
+    background: rgba(253, 111, 0, 0.10) !important;
+    border: 1px solid rgba(253, 111, 0, 0.22) !important;
+    color: #FD6F00 !important;
+    border-radius: 10px !important;
+}
+
+.skill-pill {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: var(--border) !important;
+}
+[data-theme="light"] .skill-pill {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+.skill-pill:hover,
+.chip:hover,
+.chip.selected,
+.social-btn:hover,
+.tl-tag:hover {
+    background: rgba(253, 111, 0, 0.12) !important;
+    border-color: #FD6F00 !important;
+    color: #FD6F00 !important;
+}
+
+.filter-btn {
+    border-radius: 8px !important;
+}
+.filter-btn:hover {
+    border-color: rgba(253, 111, 0, 0.4) !important;
+    color: #FD6F00 !important;
+}
+.filter-btn.active {
+    background: linear-gradient(90deg, #FD6F00 0%, #E46400 100%) !important;
+    border-color: #FD6F00 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Project Visuals & Subtle Orange Mouse-Follow Glows */
+.pf-visual,
+.card-visual,
+.visual-bg,
+.grad-1, .grad-2, .grad-3, .grad-4, .grad-5 {
+    background: linear-gradient(135deg, #171717 0%, #241911 100%) !important;
+}
+[data-theme="light"] .pf-visual,
+[data-theme="light"] .card-visual,
+[data-theme="light"] .visual-bg {
+    background: linear-gradient(135deg, #F5ECE4 0%, #FFF7F0 100%) !important;
+}
+
+.visual-glow,
+.pf-glow {
+    background: #FD6F00 !important;
+}
+.visual-icon,
+.pf-visual i {
+    color: #FD6F00 !important;
+}
+
+.project-card::before,
+.tl-card::before {
+    background: radial-gradient(ellipse at var(--mx, 50%) var(--my, 50%), rgba(253, 111, 0, 0.09) 0%, transparent 60%) !important;
+}
+.project-feature:hover,
+.project-card:hover {
+    border-color: var(--border-hover) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 28px rgba(253, 111, 0, 0.08) !important;
+}
+.card-link:hover {
+    background: rgba(253, 111, 0, 0.18) !important;
+    border-color: #FD6F00 !important;
+    color: #FD6F00 !important;
+}
+
+.pf-tag,
+.cta-tag,
+.status-badge,
+.status-live,
+.badge-featured,
+.badge-new,
+.tl-badge,
+.badge-current,
+.badge-completed,
+.badge-ongoing {
+    color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.12) !important;
+    border: 1px solid rgba(253, 111, 0, 0.26) !important;
+}
+.cta-tag {
+    display: inline-block !important;
+    padding: 0.26rem 0.85rem !important;
+    border-radius: 100px !important;
+}
+
+.pf-tech span,
+.tech-tag,
+.tl-tag {
+    background: rgba(253, 111, 0, 0.06) !important;
+    border: 1px solid rgba(253, 111, 0, 0.16) !important;
+    color: var(--text) !important;
+    border-radius: 6px !important;
+}
+
+.cta-card::before,
+.form-card::before,
+.scoreboard::before,
+.arena::before,
+.error-section::before {
+    background: radial-gradient(ellipse 80% 80% at 50% 105%, rgba(253, 111, 0, 0.08) 0%, transparent 70%) !important;
+}
+
+/* Education Timeline & Progress Bars */
+.timeline-item:hover .tl-dot {
+    background: #FD6F00 !important;
+    box-shadow: 0 0 12px rgba(253, 111, 0, 0.5) !important;
+}
+.tl-dot.dot-current {
+    border-color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.2) !important;
+    box-shadow: 0 0 0 4px rgba(253, 111, 0, 0.15) !important;
+    animation: none !important;
+}
+.learn-progress-bar {
+    background: rgba(253, 111, 0, 0.12) !important;
+}
+.learn-progress-fill {
+    background: linear-gradient(90deg, #FD6F00, #E46400) !important;
+}
+.quote-mark,
+.step-num {
+    background: linear-gradient(90deg, #984300 0%, #FD6F00 50%, #CA5900 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Contact Form & Response Card */
+.response-card {
+    border: 1px solid rgba(253, 111, 0, 0.22) !important;
+}
+.response-header,
+.response-time {
+    color: #FD6F00 !important;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: #FD6F00 !important;
+    background: var(--input-focus-bg) !important;
+    box-shadow: 0 0 0 3px rgba(253, 111, 0, 0.12) !important;
+}
+
+/* Rock Paper Scissors Game Overrides */
+body,
+.hero h1,
+.logo-badge,
+.logo-name,
+.score-num,
+.score-divider,
+.vs-pill,
+.result-text,
+.choice-name,
+.ctrl-btn,
+.stat-num {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.choice-btn,
+.choice-name {
+    color: var(--text) !important;
+}
+.cursor {
+    background: #FD6F00 !important;
+}
+.cursor-ring {
+    border-color: rgba(253, 111, 0, 0.45) !important;
+}
+.diff-btn.active,
+.diff-btn[data-diff="impossible"].active {
+    background: rgba(253, 111, 0, 0.14) !important;
+    border-color: #FD6F00 !important;
+    color: #FD6F00 !important;
+}
+.score-you {
+    background: linear-gradient(135deg, #FD6F00, #E46400) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+.streak-badge {
+    color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.10) !important;
+    border-color: rgba(253, 111, 0, 0.24) !important;
+}
+.choice-btn::before {
+    background: radial-gradient(ellipse at 50% 50%, rgba(253, 111, 0, 0.09) 0%, transparent 70%) !important;
+}
+.choice-btn:hover {
+    border-color: rgba(253, 111, 0, 0.4) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 28px rgba(253, 111, 0, 0.12) !important;
+}
+.choice-btn.selected {
+    border-color: #FD6F00 !important;
+    background: rgba(253, 111, 0, 0.08) !important;
+    box-shadow: 0 0 28px rgba(253, 111, 0, 0.18) !important;
+}
+.ctrl-btn:hover:not(.danger) {
+    border-color: rgba(253, 111, 0, 0.4) !important;
+    color: var(--text) !important;
+    background: rgba(253, 111, 0, 0.08) !important;
+}
+
+/* Progress Bar, Focus Outlines & Reduced Motion */
+#sp,
+.scroll-progress {
+    background: linear-gradient(90deg, #FD6F00, #E46400) !important;
+}
+:focus-visible {
+    outline-color: #FD6F00 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ── Responsive Adjustments ── */
+@media (max-width: 1079px) {
+    .photo-wrap { width: 320px !important; height: 320px !important; }
+}
+@media (max-width: 900px) {
+    .hero-left { align-items: center !important; }
+    .photo-wrap { width: 265px !important; height: 265px !important; }
+    .photo-img { inset: 14px !important; width: calc(100% - 28px) !important; height: calc(100% - 28px) !important; }
+    .stats-bar .stat-item { text-align: center !important; }
+    .fc-1 { top: 4% !important; left: 4% !important; }
+    .fc-2 { bottom: 6% !important; left: 6% !important; }
+    .fc-3 { top: 10% !important; right: 4% !important; }
+}
+@media (max-width: 600px) {
+    .photo-wrap { width: 215px !important; height: 215px !important; }
+    .photo-img { inset: 12px !important; width: calc(100% - 24px) !important; height: calc(100% - 24px) !important; }
+}

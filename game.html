@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors — Bimochan Acharya</title>
     <meta name="description" content="Play Rock Paper Scissors — created by Bimochan Acharya. Track your score, streaks, and battle the computer with multiple difficulty modes.">
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -172,6 +172,7 @@
             footer { flex-direction:column; gap:1rem; text-align:center; }
         }
     </style>
+    <link rel="stylesheet" href="/figma-theme.css">
 </head>
 <body>
 <div class="confetti-container" id="confettiContainer"></div>
@@ -491,7 +492,7 @@ function addHistory(pChoice, cChoice, outcome){
 
 /* ── CONFETTI ── */
 function spawnConfetti(){
-    const colors=['#4f7cff','#b06cff','#00f5c4','#ffb400','#ff4560'];
+    const colors=['#FD6F00','#FA6E00','#E46400','#FFB400','#FFFFFF'];
     const container=document.getElementById('confettiContainer');
     for(let i=0;i<35;i++){
         const p=document.createElement('div');
