@@ -1,0 +1,127 @@
+# Bimochan Acharya — Portfolio
+
+Personal portfolio site for Bimochan Acharya, Full Stack Developer (Python · Django · Flask · JavaScript).
+
+**Live site:** https://bimochanacharya.com.np
+
+---
+
+## Pages
+
+| Page      | Path                |
+| --------- | ------------------- |
+| Home      | `index.html`        |
+| Projects  | `project.html`      |
+| Education | `education.html`    |
+| Contact   | `contact.html`      |
+| AI Chat   | `bimo-ai-chat.html` |
+| Game      | `game.html`         |
+
+---
+
+## Quick Deploy
+
+### Netlify
+
+1. Push to GitHub.
+2. Log in at [netlify.com](https://netlify.com) → **Add new site → Import from Git**.
+3. Select the repository; set **Publish directory** to `.` (root).
+4. Click **Deploy site**.
+5. Add the headers from `SECURITY_HEADERS.md` to a `netlify.toml` in the repo root.
+
+### Vercel
+
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+Or connect the repository via the Vercel dashboard (Framework Preset: **Other**,
+Output Directory: `.`).
+
+Paste the headers config from `SECURITY_HEADERS.md` into `vercel.json`.
+
+### GitHub Pages
+
+1. Go to **Settings → Pages**.
+2. Source: **Deploy from a branch** → `main` → `/ (root)`.
+3. Save. The site will be live at `https://<username>.github.io/bimochan_portfolio/`.
+
+> **Note:** GitHub Pages does not support custom HTTP headers. Use Netlify or
+> Vercel for the full security header set.
+
+---
+
+## Local Development
+
+No build step is required to view the site — open `index.html` directly in a
+browser, or use a local server:
+
+```bash
+# Python (built-in)
+python3 -m http.server 8080
+
+# Node (http-server)
+npx http-server . -p 8080
+```
+
+### Build Tooling (optional)
+
+Install dev dependencies for linting, formatting, and minification:
+
+```bash
+npm install
+```
+
+Available scripts:
+
+| Script              | Description                       |
+| ------------------- | --------------------------------- |
+| `npm run lint:html` | Lint all HTML files with HTMLHint |
+| `npm run format`    | Format files with Prettier        |
+| `npm run build:css` | Minify CSS files → `dist/css/`    |
+| `npm run build:js`  | Minify JS files → `dist/js/`      |
+| `npm run build`     | Run all build steps               |
+
+---
+
+## Security Headers
+
+See **[SECURITY_HEADERS.md](SECURITY_HEADERS.md)** for copy-paste configurations
+for Netlify, Vercel, and NGINX including:
+
+- Content Security Policy (CSP)
+- HSTS
+- Referrer-Policy
+- Permissions-Policy
+- X-Content-Type-Options
+- X-Frame-Options
+
+---
+
+## Deploy Checklist
+
+See **[deploy-checklist.md](deploy-checklist.md)** for:
+
+- Lighthouse score targets (≥ 90 Performance / Accessibility / SEO on desktop)
+- Manual QA steps (nav, forms, theme toggle, skip link, back-to-top)
+- Accessibility checks (WCAG AA contrast, axe/WAVE)
+- Security verification steps
+
+---
+
+## Tech Stack
+
+- **Frontend:** Vanilla HTML5, CSS3, JavaScript (no framework)
+- **Fonts:** Google Fonts (Plus Jakarta Sans, JetBrains Mono)
+- **Icons:** Bootstrap Icons (CDN)
+- **Form backend:** FormSubmit.co
+- **AI chat backend:** Anthropic Claude (Vercel Serverless, `api/chat.py`)
+- **Build tools:** HTMLHint, Prettier, LightningCSS, Terser
+
+---
+
+## License
+
+MIT — feel free to use as a template; attribution appreciated.

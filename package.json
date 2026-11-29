@@ -1,0 +1,7 @@
+{
+  "name": "arccore",
+  "type": "module",
+  "dependencies": {
+    "groq-sdk": "latest"
+  }
+}
